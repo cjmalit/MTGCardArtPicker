@@ -1,0 +1,40 @@
+{
+  "name": "mtg-scryfall-art-picker",
+  "version": "1.0.0",
+  "description": "Desktop app for choosing and downloading MTG card print images from Scryfall.",
+  "main": "electron/main.cjs",
+  "author": "Christian",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "build": "vite build",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "wait-on": "latest"
+  },
+  "build": {
+    "appId": "com.local.mtgscryfallartpicker",
+    "productName": "MTG Scryfall Art Picker",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
